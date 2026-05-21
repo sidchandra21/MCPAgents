@@ -1,0 +1,168 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "EventHub" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img [ref=e7]
+        - generic [ref=e9]: EventHub
+      - generic [ref=e10]:
+        - link "Home" [ref=e11] [cursor=pointer]:
+          - /url: /
+        - link "Events" [ref=e12] [cursor=pointer]:
+          - /url: /events
+        - link "My Bookings" [ref=e13] [cursor=pointer]:
+          - /url: /bookings
+        - link "API Docs" [ref=e14] [cursor=pointer]:
+          - /url: https://api.eventhub.rahulshettyacademy.com/api/docs
+        - button "Admin" [ref=e16] [cursor=pointer]:
+          - text: Admin
+          - img [ref=e17]
+        - generic [ref=e19]:
+          - generic "sid.chandra21@outlook.com" [ref=e20]
+          - button "Logout" [ref=e21] [cursor=pointer]
+  - main [ref=e22]:
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - heading "Upcoming Events" [level=1] [ref=e25]
+        - paragraph [ref=e26]: Find your next unforgettable experience
+      - generic [ref=e28]:
+        - textbox "Search events, venues…" [ref=e30]
+        - combobox [ref=e32] [cursor=pointer]:
+          - option "All Categories" [selected]
+          - option "🎙 Conference"
+          - option "🎵 Concert"
+          - option "⚽ Sports"
+          - option "🛠 Workshop"
+          - option "🎉 Festival"
+        - combobox [ref=e34] [cursor=pointer]:
+          - option "All Cities" [selected]
+          - option "Mumbai"
+          - option "Bangalore"
+          - option "Delhi"
+          - option "Hyderabad"
+          - option "Chennai"
+          - option "Pune"
+      - generic [ref=e35]:
+        - article [ref=e36]:
+          - generic [ref=e37]:
+            - img "Dilli Diwali Mela" [ref=e38]
+            - generic [ref=e40]: Festival
+            - generic [ref=e41]: Featured
+          - generic [ref=e42]:
+            - link "Dilli Diwali Mela" [ref=e43] [cursor=pointer]:
+              - /url: /events/3
+              - heading "Dilli Diwali Mela" [level=3] [ref=e44]
+            - generic [ref=e45]:
+              - generic [ref=e46]:
+                - img [ref=e47]
+                - generic [ref=e49]: Tue, 20 Oct
+              - generic [ref=e50]:
+                - img [ref=e51]
+                - generic [ref=e53]: Pragati Maidan Exhibition Grounds, Delhi
+            - generic [ref=e54]:
+              - generic [ref=e55]:
+                - paragraph [ref=e56]: $300
+                - generic [ref=e57]: 9998 seats available
+              - link "Book Now" [ref=e58] [cursor=pointer]:
+                - /url: /events/3
+        - article [ref=e59]:
+          - generic [ref=e60]:
+            - img "Hollywood Monsoon Night — Los Angeles" [ref=e61]
+            - generic [ref=e63]: Concert
+            - generic [ref=e64]: Featured
+          - generic [ref=e65]:
+            - link "Hollywood Monsoon Night — Los Angeles" [ref=e66] [cursor=pointer]:
+              - /url: /events/2
+              - heading "Hollywood Monsoon Night — Los Angeles" [level=3] [ref=e67]
+            - generic [ref=e68]:
+              - generic [ref=e69]:
+                - img [ref=e70]
+                - generic [ref=e72]: Sun, 12 Jul
+              - generic [ref=e73]:
+                - img [ref=e74]
+                - generic [ref=e76]: Dome, NSCI SVP Stadium, Worli, Los Angeles
+            - generic [ref=e77]:
+              - generic [ref=e78]:
+                - paragraph [ref=e79]: $2,500
+                - generic [ref=e80]: 3000 seats available
+              - link "Book Now" [ref=e81] [cursor=pointer]:
+                - /url: /events/2
+        - article [ref=e82]:
+          - generic [ref=e83]:
+            - img "World Tech Summit" [ref=e84]
+            - generic [ref=e86]: Conference
+            - generic [ref=e87]: Featured
+          - generic [ref=e88]:
+            - link "World Tech Summit" [ref=e89] [cursor=pointer]:
+              - /url: /events/1
+              - heading "World Tech Summit" [level=3] [ref=e90]
+            - generic [ref=e91]:
+              - generic [ref=e92]:
+                - img [ref=e93]
+                - generic [ref=e95]: Sat, 18 Apr
+              - generic [ref=e96]:
+                - img [ref=e97]
+                - generic [ref=e99]: Hyderabad, Hitech city, Hyderabad
+            - generic [ref=e100]:
+              - generic [ref=e101]:
+                - paragraph [ref=e102]: $1,500
+                - generic [ref=e103]: 500 seats available
+              - link "Book Now" [ref=e104] [cursor=pointer]:
+                - /url: /events/1
+      - link "Add New Event" [ref=e106] [cursor=pointer]:
+        - /url: /admin/events
+        - button "Add New Event" [ref=e107]:
+          - img [ref=e108]
+          - text: Add New Event
+  - contentinfo [ref=e110]:
+    - generic [ref=e111]:
+      - generic [ref=e112]:
+        - generic [ref=e113]:
+          - heading "Rahul Shetty Academy" [level=3] [ref=e114]
+          - paragraph [ref=e115]: India's leading QA automation training academy — empowering engineers to build real-world testing skills.
+        - generic [ref=e116]:
+          - heading "Popular Courses" [level=3] [ref=e117]
+          - list [ref=e118]:
+            - listitem [ref=e119]:
+              - link "Selenium WebDriver with Java" [ref=e120] [cursor=pointer]:
+                - /url: https://rahulshettyacademy.com
+            - listitem [ref=e121]:
+              - link "Playwright with JavaScript" [ref=e122] [cursor=pointer]:
+                - /url: https://rahulshettyacademy.com
+            - listitem [ref=e123]:
+              - link "RestAssured API Testing" [ref=e124] [cursor=pointer]:
+                - /url: https://rahulshettyacademy.com
+            - listitem [ref=e125]:
+              - link "Cypress End-to-End Testing" [ref=e126] [cursor=pointer]:
+                - /url: https://rahulshettyacademy.com
+            - listitem [ref=e127]:
+              - link "Appium Mobile Testing" [ref=e128] [cursor=pointer]:
+                - /url: https://rahulshettyacademy.com
+        - generic [ref=e129]:
+          - heading "QA Job Hiring Platform" [level=3] [ref=e130]
+          - paragraph [ref=e131]: Get hired faster — take skill assessments trusted by top QA employers worldwide.
+          - link "techsmarthire.com →" [ref=e132] [cursor=pointer]:
+            - /url: https://techsmarthire.com
+        - generic [ref=e133]:
+          - heading "EventHub Practice App" [level=3] [ref=e134]
+          - list [ref=e135]:
+            - listitem [ref=e136]:
+              - link "Browse Events" [ref=e137] [cursor=pointer]:
+                - /url: /events
+            - listitem [ref=e138]:
+              - link "My Bookings" [ref=e139] [cursor=pointer]:
+                - /url: /bookings
+            - listitem [ref=e140]:
+              - link "Manage Events" [ref=e141] [cursor=pointer]:
+                - /url: /admin/events
+            - listitem [ref=e142]:
+              - link "API Documentation" [ref=e143] [cursor=pointer]:
+                - /url: https://api.eventhub.rahulshettyacademy.com/api/docs
+      - generic [ref=e144]:
+        - paragraph [ref=e145]: © 2026 Rahul Shetty Academy. All rights reserved.
+        - generic [ref=e146]:
+          - link "rahulshettyacademy.com →" [ref=e147] [cursor=pointer]:
+            - /url: https://rahulshettyacademy.com
+          - link "techsmarthire.com →" [ref=e148] [cursor=pointer]:
+            - /url: https://techsmarthire.com
+  - alert [ref=e149]

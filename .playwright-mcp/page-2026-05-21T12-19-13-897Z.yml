@@ -1,0 +1,64 @@
+- generic [ref=e1]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - generic [ref=e8]: RSA
+          - generic [ref=e9]: Rahul Shetty Academy
+        - generic [ref=e10]:
+          - generic [ref=e15]: eventhub.app
+          - img "EventHub app preview" [ref=e16]
+        - list [ref=e18]:
+          - listitem [ref=e19]:
+            - generic [ref=e20]: ⚡
+            - generic [ref=e21]: Live REST APIs — test real endpoints, not mocks
+          - listitem [ref=e22]:
+            - generic [ref=e23]: 🔒
+            - generic [ref=e24]: Isolated sandbox — your data, your tests, no conflicts
+          - listitem [ref=e25]:
+            - generic [ref=e26]: 🎫
+            - generic [ref=e27]: Auth, CRUD, bookings — flows you'll face on the job
+          - listitem [ref=e28]:
+            - generic [ref=e29]: 🤖
+            - generic [ref=e30]: Built for Selenium, Playwright, RestAssured & more
+      - generic [ref=e32]:
+        - paragraph [ref=e33]: 50,000+
+        - paragraph [ref=e34]: QA engineers trained worldwide
+    - generic [ref=e36]:
+      - generic [ref=e37]:
+        - 'heading "The #1 QA Practice Hub for Automation Engineers" [level=2] [ref=e38]':
+          - text: "The #1 QA Practice Hub"
+          - text: for Automation Engineers
+        - paragraph [ref=e39]: EventHub is a production-grade practice app designed so you can sharpen your testing skills on real-world scenarios — before your next interview or project.
+      - link "API Documentation (Swagger)" [ref=e40] [cursor=pointer]:
+        - /url: https://api.eventhub.rahulshettyacademy.com/api/docs
+        - img [ref=e41]
+        - text: API Documentation (Swagger)
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - img [ref=e46]
+          - heading "Sign in to EventHub" [level=1] [ref=e48]
+          - paragraph [ref=e49]: Enter your credentials to continue
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - generic [ref=e52]: Email
+            - textbox "Email" [ref=e53]:
+              - /placeholder: you@email.com
+              - text: invalidemail
+            - paragraph [ref=e63]: Enter a valid email
+          - generic [ref=e54]:
+            - generic [ref=e55]: Password
+            - textbox "Password" [ref=e56]:
+              - /placeholder: ••••••
+              - text: Letmework21!
+          - button "Sign In" [active] [ref=e57] [cursor=pointer]
+        - paragraph [ref=e58]:
+          - text: Don't have an account?
+          - link "Register" [ref=e59] [cursor=pointer]:
+            - /url: /register
+      - paragraph [ref=e60]:
+        - text: A practice environment by
+        - link "RahulShettyAcademy.com" [ref=e61] [cursor=pointer]:
+          - /url: https://rahulshettyacademy.com
+        - text: — used by QA engineers worldwide to master automation testing.
+  - alert [ref=e62]

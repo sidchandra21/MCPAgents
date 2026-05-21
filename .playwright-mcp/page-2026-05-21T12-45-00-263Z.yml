@@ -1,0 +1,125 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "EventHub" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - img [ref=e7]
+        - generic [ref=e9]: EventHub
+      - generic [ref=e10]:
+        - link "Home" [ref=e11] [cursor=pointer]:
+          - /url: /
+        - link "Events" [ref=e12] [cursor=pointer]:
+          - /url: /events
+        - link "My Bookings" [ref=e13] [cursor=pointer]:
+          - /url: /bookings
+        - link "API Docs" [ref=e14] [cursor=pointer]:
+          - /url: https://api.eventhub.rahulshettyacademy.com/api/docs
+        - button "Admin" [ref=e16] [cursor=pointer]:
+          - text: Admin
+          - img [ref=e17]
+        - generic [ref=e19]:
+          - generic "sid.chandra21@outlook.com" [ref=e20]
+          - button "Logout" [ref=e21] [cursor=pointer]
+  - main [ref=e22]:
+    - generic [ref=e23]:
+      - generic [ref=e25]:
+        - heading "+ New Event" [level=2] [ref=e26]
+        - generic [ref=e27]:
+          - img [ref=e28]
+          - text: You can add up to
+          - strong [ref=e30]: 6 events
+          - text: . Once the limit is reached, your oldest event is automatically replaced when you add a new one.
+        - generic [ref=e31]:
+          - generic [ref=e32]:
+            - generic [ref=e33]:
+              - generic [ref=e34]: Title*
+              - textbox "Title*" [ref=e35]:
+                - /placeholder: Event title
+            - generic [ref=e36]:
+              - generic [ref=e37]: Description
+              - textbox "Describe the event…" [ref=e38]
+            - generic [ref=e39]:
+              - generic [ref=e40]: Category*
+              - combobox "Category*" [ref=e41] [cursor=pointer]:
+                - option "Conference" [selected]
+                - option "Concert"
+                - option "Sports"
+                - option "Workshop"
+                - option "Festival"
+            - generic [ref=e42]:
+              - generic [ref=e43]: City*
+              - textbox "City*" [ref=e44]:
+                - /placeholder: e.g. Bangalore
+            - generic [ref=e45]:
+              - generic [ref=e46]: Venue*
+              - textbox "Venue*" [ref=e47]:
+                - /placeholder: Venue name & address
+            - generic [ref=e48]:
+              - generic [ref=e49]: Event Date & Time*
+              - textbox "Event Date & Time*" [ref=e50]
+            - generic [ref=e51]:
+              - generic [ref=e52]: Price ($)*
+              - spinbutton "Price ($)*" [ref=e53]
+            - generic [ref=e54]:
+              - generic [ref=e55]: Total Seats*
+              - spinbutton "Total Seats*" [ref=e56]
+            - generic [ref=e57]:
+              - generic [ref=e58]: Image URL (optional)
+              - textbox "Image URL (optional)" [ref=e59]:
+                - /placeholder: https://…
+          - button "+ Add Event" [ref=e61] [cursor=pointer]
+      - generic [ref=e63]:
+        - heading "All Events" [level=2] [ref=e65]
+        - status "Loading" [ref=e67]
+  - contentinfo [ref=e68]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - generic [ref=e71]:
+          - heading "Rahul Shetty Academy" [level=3] [ref=e72]
+          - paragraph [ref=e73]: India's leading QA automation training academy — empowering engineers to build real-world testing skills.
+        - generic [ref=e74]:
+          - heading "Popular Courses" [level=3] [ref=e75]
+          - list [ref=e76]:
+            - listitem [ref=e77]:
+              - link "Selenium WebDriver with Java" [ref=e78] [cursor=pointer]:
+                - /url: https://rahulshettyacademy.com
+            - listitem [ref=e79]:
+              - link "Playwright with JavaScript" [ref=e80] [cursor=pointer]:
+                - /url: https://rahulshettyacademy.com
+            - listitem [ref=e81]:
+              - link "RestAssured API Testing" [ref=e82] [cursor=pointer]:
+                - /url: https://rahulshettyacademy.com
+            - listitem [ref=e83]:
+              - link "Cypress End-to-End Testing" [ref=e84] [cursor=pointer]:
+                - /url: https://rahulshettyacademy.com
+            - listitem [ref=e85]:
+              - link "Appium Mobile Testing" [ref=e86] [cursor=pointer]:
+                - /url: https://rahulshettyacademy.com
+        - generic [ref=e87]:
+          - heading "QA Job Hiring Platform" [level=3] [ref=e88]
+          - paragraph [ref=e89]: Get hired faster — take skill assessments trusted by top QA employers worldwide.
+          - link "techsmarthire.com →" [ref=e90] [cursor=pointer]:
+            - /url: https://techsmarthire.com
+        - generic [ref=e91]:
+          - heading "EventHub Practice App" [level=3] [ref=e92]
+          - list [ref=e93]:
+            - listitem [ref=e94]:
+              - link "Browse Events" [ref=e95] [cursor=pointer]:
+                - /url: /events
+            - listitem [ref=e96]:
+              - link "My Bookings" [ref=e97] [cursor=pointer]:
+                - /url: /bookings
+            - listitem [ref=e98]:
+              - link "Manage Events" [ref=e99] [cursor=pointer]:
+                - /url: /admin/events
+            - listitem [ref=e100]:
+              - link "API Documentation" [ref=e101] [cursor=pointer]:
+                - /url: https://api.eventhub.rahulshettyacademy.com/api/docs
+      - generic [ref=e102]:
+        - paragraph [ref=e103]: © 2026 Rahul Shetty Academy. All rights reserved.
+        - generic [ref=e104]:
+          - link "rahulshettyacademy.com →" [ref=e105] [cursor=pointer]:
+            - /url: https://rahulshettyacademy.com
+          - link "techsmarthire.com →" [ref=e106] [cursor=pointer]:
+            - /url: https://techsmarthire.com
+  - alert [ref=e107]

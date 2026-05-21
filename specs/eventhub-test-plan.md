@@ -1,0 +1,61 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e143]:
+    - generic [ref=e144]:
+      - generic [ref=e145]:
+        - generic [ref=e146]:
+          - generic [ref=e147]: RSA
+          - generic [ref=e148]: Rahul Shetty Academy
+        - generic [ref=e149]:
+          - generic [ref=e154]: eventhub.app
+          - img "EventHub app preview" [ref=e155]
+        - list [ref=e157]:
+          - listitem [ref=e158]:
+            - generic [ref=e159]: ⚡
+            - generic [ref=e160]: Live REST APIs — test real endpoints, not mocks
+          - listitem [ref=e161]:
+            - generic [ref=e162]: 🔒
+            - generic [ref=e163]: Isolated sandbox — your data, your tests, no conflicts
+          - listitem [ref=e164]:
+            - generic [ref=e165]: 🎫
+            - generic [ref=e166]: Auth, CRUD, bookings — flows you'll face on the job
+          - listitem [ref=e167]:
+            - generic [ref=e168]: 🤖
+            - generic [ref=e169]: Built for Selenium, Playwright, RestAssured & more
+      - generic [ref=e171]:
+        - paragraph [ref=e172]: 50,000+
+        - paragraph [ref=e173]: QA engineers trained worldwide
+    - generic [ref=e175]:
+      - generic [ref=e176]:
+        - 'heading "The #1 QA Practice Hub for Automation Engineers" [level=2] [ref=e177]':
+          - text: "The #1 QA Practice Hub"
+          - text: for Automation Engineers
+        - paragraph [ref=e178]: EventHub is a production-grade practice app designed so you can sharpen your testing skills on real-world scenarios — before your next interview or project.
+      - link "API Documentation (Swagger)" [ref=e179] [cursor=pointer]:
+        - /url: https://api.eventhub.rahulshettyacademy.com/api/docs
+        - img [ref=e180]
+        - text: API Documentation (Swagger)
+      - generic [ref=e182]:
+        - generic [ref=e183]:
+          - img [ref=e185]
+          - heading "Sign in to EventHub" [level=1] [ref=e187]
+          - paragraph [ref=e188]: Enter your credentials to continue
+        - generic [ref=e189]:
+          - generic [ref=e190]:
+            - generic [ref=e191]: Email
+            - textbox "Email" [ref=e192]:
+              - /placeholder: you@email.com
+          - generic [ref=e193]:
+            - generic [ref=e194]: Password
+            - textbox "Password" [ref=e195]:
+              - /placeholder: ••••••
+          - button "Sign In" [ref=e196] [cursor=pointer]
+        - paragraph [ref=e197]:
+          - text: Don't have an account?
+          - link "Register" [ref=e198] [cursor=pointer]:
+            - /url: /register
+      - paragraph [ref=e199]:
+        - text: A practice environment by
+        - link "RahulShettyAcademy.com" [ref=e200] [cursor=pointer]:
+          - /url: https://rahulshettyacademy.com
+        - text: — used by QA engineers worldwide to master automation testing.
+  - alert [ref=e60]
