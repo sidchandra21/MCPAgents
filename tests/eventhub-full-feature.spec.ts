@@ -2,33 +2,20 @@
 // seed: tests/seed.spec.ts
 
 import { test, expect, type Page } from '@playwright/test';
-
-const loginUrl = 'https://eventhub.rahulshettyacademy.com/login';
-const homeUrl = 'https://eventhub.rahulshettyacademy.com/';
-const eventsUrl = 'https://eventhub.rahulshettyacademy.com/events';
-const bookingsUrl = 'https://eventhub.rahulshettyacademy.com/bookings';
-const adminEventsUrl = 'https://eventhub.rahulshettyacademy.com/admin/events';
-const registerUrl = 'https://eventhub.rahulshettyacademy.com/register';
-const validEmail = 'sid.chandra21@outlook.com';
-const validPassword = 'Letmework21!';
-
-const signIn = async (page: Page) => {
-  await page.goto(loginUrl);
-  await expect(page.getByRole('heading', { name: 'Sign in to EventHub' })).toBeVisible();
-  await page.locator('input[name="email"]').fill(validEmail);
-  await page.locator('input[name="password"]').fill(validPassword);
-  await page.getByRole('button', { name: 'Sign In' }).click();
-  await expect(page).toHaveURL(homeUrl);
-  await expect(page.getByRole('heading', { name: 'Discover & Book Amazing Events' })).toBeVisible();
-};
+import { EventsLoginPage } from '../pageobject/events-login';
+import dotenv from 'dotenv';
+import path from 'path';
+dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 const navLink = (page: Page, name: string) => page.locator('nav').getByRole('link', { name, exact: true });
 const footerLink = (page: Page, name: string) => page.getByRole('contentinfo').getByRole('link', { name, exact: true });
-
 test.describe('EventHub Feature Coverage', () => {
   test('Authenticated Home Dashboard', async ({ page }) => {
     // 1. Navigate to https://eventhub.rahulshettyacademy.com/login and sign in with valid credentials.
-    await signIn(page);
+    const eventsLoginPage = new EventsLoginPage(page);
+    await eventsLoginPage.navigateToLoginPage();
+    await expect(page).toHaveURL(eventsLoginPage.pagehomeUrl);
+    await expect(page.getByRole('heading', { name: 'Discover & Book Amazing Events' })).toBeVisible();
 
     // Verify the authenticated dashboard and navigation controls.
     await expect(navLink(page, 'Home')).toBeVisible();
@@ -36,14 +23,15 @@ test.describe('EventHub Feature Coverage', () => {
     await expect(navLink(page, 'My Bookings')).toBeVisible();
     await expect(navLink(page, 'API Docs')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Logout' })).toBeVisible();
-    await expect(page.getByText(validEmail)).toBeVisible();
+    await expect(page.getByText(eventsLoginPage.validEmail)).toBeVisible();
   });
 
   test('Browse Upcoming Events', async ({ page }) => {
     // 1. Navigate to the Events page from the main menu.
-    await signIn(page);
+    const eventsLoginPage = new EventsLoginPage(page);
+    await eventsLoginPage.navigateToLoginPage();
     await navLink(page, 'Events').click();
-    await expect(page).toHaveURL(eventsUrl);
+    await expect(page).toHaveURL(eventsLoginPage.pageeventsUrl);
     await expect(page.getByRole('heading', { name: 'Upcoming Events' })).toBeVisible();
 
     const eventCards = page.locator('article:has(h3)');
@@ -61,7 +49,8 @@ test.describe('EventHub Feature Coverage', () => {
 
   test('View Event Details and Booking Controls', async ({ page }) => {
     // 1. Open an event detail page by clicking an event title or book link.
-    await signIn(page);
+    const eventsLoginPage = new EventsLoginPage(page);
+    await eventsLoginPage.navigateToLoginPage();
     await navLink(page, 'Events').click();
     const firstEventCard = page.locator('article').first();
     const eventTitle = await firstEventCard.locator('h3').innerText();
@@ -80,7 +69,8 @@ test.describe('EventHub Feature Coverage', () => {
 
   test('Complete the Ticket Booking Flow', async ({ page }) => {
     // 1. On an event detail page, increase the ticket quantity and click 'Confirm Booking'.
-    await signIn(page);
+    const eventsLoginPage = new EventsLoginPage(page);
+    await eventsLoginPage.navigateToLoginPage();
     await navLink(page, 'Events').click();
     const firstEventCard = page.locator('article').first();
     const eventTitle = await firstEventCard.locator('h3').innerText();
@@ -91,23 +81,24 @@ test.describe('EventHub Feature Coverage', () => {
     await expect(page.getByRole('button', { name: 'Confirm Booking' })).toBeEnabled();
 
     await page.locator('input[placeholder="Your full name"]').fill('Test User');
-    await page.locator('input[placeholder="you@email.com"]').fill(validEmail);
+    await page.locator('input[placeholder="you@email.com"]').fill(eventsLoginPage.validEmail);
     await page.locator('input[placeholder="+91 98765 43210"]').fill('9876543210');
     await page.getByRole('button', { name: 'Confirm Booking' }).click();
     await expect(page.getByRole('heading', { name: 'Booking Confirmed! 🎉' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'View My Bookings' })).toBeVisible();
     await page.getByRole('button', { name: 'View My Bookings' }).click();
-    await expect(page).toHaveURL(bookingsUrl);
+    await expect(page).toHaveURL(eventsLoginPage.bookingsUrl);
     await expect(page.getByRole('heading', { name: 'My Bookings' })).toBeVisible();
     await expect(page.locator('main').getByText(eventTitle, { exact: true }).first()).toBeVisible();
   });
 
   test('Review and Manage My Bookings', async ({ page }) => {
     // 1. Navigate to My Bookings from the main menu.
-    await signIn(page);
+    const eventsLoginPage = new EventsLoginPage(page);
+    await eventsLoginPage.navigateToLoginPage();
     await navLink(page, 'My Bookings').click();
 
-    await expect(page).toHaveURL(bookingsUrl);
+    await expect(page).toHaveURL(eventsLoginPage.bookingsUrl);
     await expect(page.getByRole('heading', { name: 'My Bookings' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'View Details' }).first()).toBeVisible();
     await expect(page.getByRole('button', { name: 'Cancel Booking' }).first()).toBeVisible();
@@ -120,10 +111,11 @@ test.describe('EventHub Feature Coverage', () => {
 
   test('Admin Event Management and Event Creation', async ({ page }) => {
     // 1. Open the Admin section from the main menu and review the Manage Events page.
-    await signIn(page);
+    const eventsLoginPage = new EventsLoginPage(page);
+    await eventsLoginPage.navigateToLoginPage();
     await expect(page.getByRole('button', { name: 'Admin' })).toBeVisible();
     await page.locator('a[href="/admin/events"]').first().click();
-    await expect(page).toHaveURL(adminEventsUrl);
+    await expect(page).toHaveURL(eventsLoginPage.adminEventsUrl);
     await expect(page.getByRole('heading', { name: '+ New Event' })).toBeVisible();
 
     await expect(page.locator('table')).toBeVisible();
@@ -159,7 +151,8 @@ test.describe('EventHub Feature Coverage', () => {
 
   test('Registration Page Validation', async ({ page }) => {
     // 1. Open the Register page from the login screen or URL.
-    await page.goto(registerUrl);
+    const eventsLoginPage = new EventsLoginPage(page);
+    await page.goto(eventsLoginPage.registerUrl);
     await expect(page.getByRole('heading', { name: 'Create your account' })).toBeVisible();
     await expect(page.locator('#register-email')).toBeVisible();
     await expect(page.locator('#register-password')).toBeVisible();
@@ -174,22 +167,23 @@ test.describe('EventHub Feature Coverage', () => {
     await expect(page.getByText('Enter a valid email')).toBeVisible();
     await expect(page.getByText('Password does not meet the requirements below')).toBeVisible();
     await expect(page.getByText('Passwords do not match')).toBeVisible();
-    await expect(page).toHaveURL(registerUrl);
+    await expect(page).toHaveURL(eventsLoginPage.registerUrl);
   });
 
   test('Navigation and External Links Integrity', async ({ page }) => {
     // 1. Click the top navigation links one by one: Home, Events, My Bookings, API Docs.
-    await signIn(page);
+    const eventsLoginPage = new EventsLoginPage(page);
+    await eventsLoginPage.navigateToLoginPage();
     await navLink(page, 'Home').click();
-    await expect(page).toHaveURL(homeUrl);
+    await expect(page).toHaveURL(eventsLoginPage.homeUrl);
     await navLink(page, 'Events').click();
-    await expect(page).toHaveURL(eventsUrl);
+    await expect(page).toHaveURL(eventsLoginPage.eventsUrl);
     await navLink(page, 'My Bookings').click();
-    await expect(page).toHaveURL(bookingsUrl);
+    await expect(page).toHaveURL(eventsLoginPage.bookingsUrl);
     await expect(navLink(page, 'API Docs')).toHaveAttribute('href', 'https://api.eventhub.rahulshettyacademy.com/api/docs');
 
     // 2. Verify footer links to external resources and documentation.
-    await page.goto(homeUrl);
+    await page.goto(eventsLoginPage.homeUrl);
     await expect(page.getByRole('link', { name: 'RahulShettyAcademy.com' })).toHaveAttribute('href', 'https://rahulshettyacademy.com');
     await expect(page.locator('footer a[href="https://techsmarthire.com"]').nth(1)).toHaveAttribute('href', 'https://techsmarthire.com');
     await expect(footerLink(page, 'Browse Events')).toHaveAttribute('href', '/events');
@@ -198,16 +192,17 @@ test.describe('EventHub Feature Coverage', () => {
 
   test('Logout and Session Protection', async ({ page }) => {
     // 1. Click the Logout button from any authenticated page.
-    await signIn(page);
+    const eventsLoginPage = new EventsLoginPage(page);
+    await eventsLoginPage.navigateToLoginPage();
     await page.getByRole('button', { name: 'Logout' }).click();
-    await expect(page).toHaveURL(loginUrl);
+    await expect(page).toHaveURL(eventsLoginPage.loginUrl);
 
     // Protected pages should require re-authentication.
-    await page.goto(eventsUrl);
-    await expect(page).toHaveURL(loginUrl);
-    await page.goto(bookingsUrl);
-    await expect(page).toHaveURL(loginUrl);
-    await page.goto(adminEventsUrl);
-    await expect(page).toHaveURL(loginUrl);
+    await page.goto(eventsLoginPage.eventsUrl);
+    await expect(page).toHaveURL(eventsLoginPage.loginUrl);
+    await page.goto(eventsLoginPage.bookingsUrl);
+    await expect(page).toHaveURL(eventsLoginPage.loginUrl);
+    await page.goto(eventsLoginPage.adminEventsUrl);
+    await expect(page).toHaveURL(eventsLoginPage.loginUrl);
   });
 });
