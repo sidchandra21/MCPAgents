@@ -1,16 +1,11 @@
 // @ts-check
-const { defineConfig, devices } = require('@playwright/test');
+import { defineConfig, devices } from '@playwright/test';
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
-
+// 1. Use require() instead of import to match the rest of the file
 import dotenv from 'dotenv';
 import path from 'path';
+
+// 2. Load the .env file explicitly
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 /**
@@ -38,4 +33,5 @@ const config = {
   //   reuseExistingServer: !process.env.CI,
   // },
 }
+
 module.exports = config;
